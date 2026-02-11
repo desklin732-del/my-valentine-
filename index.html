@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Valentine 💗</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      background: #3b0b24;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2b0b16;
+    }
+
+    .card {
+      background: #ffe6f1;
+      width: 340px;
+      max-width: 90vw;
+      padding: 24px 20px 28px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .card.show {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #c2185b;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    .btn-primary {
+      background: #ff4f8b;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(255, 79, 139, 0.5);
+    }
+
+    .btn-secondary {
+      background: #e0d0da;
+      color: #4a2a3a;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    button:active {
+      transform: scale(0.92);
+      opacity: 0.8;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      background: #ffb6d6;
+      color: #3b0b24;
+      padding: 10px 0;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .typing-cursor {
+      border-right: 2px solid #c2185b;
+      padding-right: 2px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1 -->
+  <div class="card show" id="screen-1">
+    <div class="emoji">🐼</div>
+    <h1>Hey!</h1>
+    <p class="type" data-text="I want to ask you something...&#10;Can I?"></p>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goTo('screen-2')">YES</button>
+      <button class="btn-secondary" onclick="goTo('screen-no')">NO</button>
+    </div>
+  </div>
+
+  <!-- NO Screen -->
+  <div class="card hidden" id="screen-no">
+    <div class="emoji">😾</div>
+    <h1>How dare you!</h1>
+    <p class="type" data-text="I will go back so you can say YES! 😤"></p>
+    <button class="btn-primary" onclick="goTo('screen-1')">Go Back</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="card hidden" id="screen-2">
+    <div class="emoji">🐻‍❄️🤎</div>
+    <h1>Good, my cutiepie 😍</h1>
+    <p class="type" data-text="Most important question...&#10;are you ready?? 😁"></p>
+    <button class="btn-primary" onclick="goTo('screen-3')">Yes!! ✌️</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="card hidden" id="screen-3">
+    <div class="emoji">🐼💘</div>
+    <h1>Will you be my Valentine?</h1>
+    <p class="type" data-text="Pick any option... they’re all “YES” 😉"></p>
+
+    <div class="options-grid">
+      <button class="option-btn" onclick="goTo('screen-images')">A: Yes</button>
+      <button class="option-btn" onclick="goTo('screen-images')">B: Of course</button>
+      <button class="option-btn" onclick="goTo('screen-images')">C: Always</button>
+      <button class="option-btn" onclick="goTo('screen-images')">D: Forever</button>
+    </div>
+  </div>
+
+  <!-- ⭐ UPDATED SCREEN WITH LANGUAGES + MESSAGE -->
+  <div class="card hidden" id="screen-images">
+    <h1>This is for you 😍😁</h1>
+
+    <h2 style="color:#c2185b; margin-top:10px;">I Love You in Different Languages 💕</h2>
+
+    <p style="font-size:14px; line-height:1.5; margin:12px 0; text-align:left;">
+      <strong>English:</strong> I love you<br><br>
+      <strong>Hindi:</strong> मैं तुमसे प्यार करता/करती हूँ<br>
+      <em>(Main tumse pyaar karta hoon – said by a male)</em><br><br>
+      <strong>Japanese:</strong> 愛してる (Aishiteru)<br><br>
+      <strong>French:</strong> Je t’aime<br><br>
+      <strong>Spanish:</strong> Te amo
+    </p>
+
+    <h2 style="color:#c2185b; margin-top:18px;">My Dearest Valentine 💕</h2>
+
+    <p style="font-size:14px; line-height:1.4; margin:12px 0;">
+      My love, on this beautiful Valentine’s Day, I just want to remind you how deeply you are cherished.
+      You are the warmth in my cold days, the calm in my chaos, and the brightest part of my every moment.
+      Loving you feels like the most natural and wonderful thing in the world, and I am endlessly grateful
+      for your heart, your smile, and the way you make life so meaningful. No words could ever fully capture
+      how much you mean to me, but today and always, please know that you are my greatest blessing and my forever. ❤️
+    </p>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goTo('final-love')">Next</button>
+    </div>
+  </div>
+
+  <!-- FINAL LOVE SCREEN -->
+  <div class="card hidden" id="final-love">
+    <div class="emoji">❤️</div>
+    <h1>I Love You</h1>
+    <p class="type" data-text="You mean the world to me.&#10;Thank you for saying yes. 💖"></p>
+  </div>
+
+  <script>
+    function typeIn(element) {
+      const raw = element.getAttribute('data-text') || '';
+      const text = raw.replace(/&#10;/g, '\n');
+      element.textContent = '';
+      const span = document.createElement('span');
+      span.classList.add('typing-cursor');
+      element.appendChild(span);
+
+      let i = 0;
+      const speed = 40;
+
+      function step() {
+        if (i <= text.length) {
+          span.textContent = text.slice(0, i);
+          i++;
+          setTimeout(step, speed);
+        } else {
+          span.classList.remove('typing-cursor');
+        }
+      }
+      step();
+    }
+
+    function resetTyping(screen) {
+      const typeEls = screen.querySelectorAll('.type');
+      typeEls.forEach(el => {
+        el.innerHTML = '';
+        typeIn(el);
+      });
+    }
+
+    function goTo(id) {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(c => {
+        c.classList.add('hidden');
+        c.classList.remove('show');
+      });
+
+      const target = document.getElementById(id);
+      target.classList.remove('hidden');
+
+      void target.offsetWidth;
+      target.classList.add('show');
+
+      resetTyping(target);
+    }
+
+    window.addEventListener('load', () => {
+      const first = document.getElementById('screen-1');
+      resetTyping(first);
+    });
+  </script>
+
+</body>
+</html>
